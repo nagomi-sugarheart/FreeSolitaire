@@ -118,6 +118,13 @@
     e.preventDefault();
   });
 
+  // desktop version (FreeSolitaire.exe serves the pages on 127.0.0.1): tell it the window is still open
+  if (location.protocol === 'http:' && location.hostname === '127.0.0.1') {
+    var alive = function () { try { fetch('/__alive', { cache: 'no-store' }).catch(function () { }); } catch (e) { } };
+    alive();
+    setInterval(alive, 10000);
+  }
+
   var cardStyle = load('fs.cardStyle', 'classic');
   applyCardStyle(cardStyle);
   document.addEventListener('DOMContentLoaded', function () {

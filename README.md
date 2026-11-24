@@ -27,6 +27,26 @@ python3 -m http.server 8000
 
 （`index.html` を直接開いても動きますが、配置の確認がメインスレッドで行われます）
 
+## Windows 用アプリ（FreeSolitaire.exe）
+
+サーバーの準備やインターネット接続なしで、ダブルクリックだけで遊べる版です。
+
+- `FreeSolitaire.exe` をダブルクリックすると、ゲームが専用のウィンドウで開きます（Windows 10/11 に入っている Microsoft Edge を使います。Edge がない場合は Chrome、どちらもなければ普段のブラウザ）
+- ウィンドウを閉じるとアプリも終了します
+- 成績や途中のゲームは自動で保存され、次に開いたときに続きから遊べます
+- 初めて開くとき「Windows によって PC が保護されました」と出ることがあります。「詳細情報」→「実行」を押すと起動します（署名のない個人作成アプリのため）
+
+### 作り方
+
+Go 1.22 以上が必要です。
+
+```sh
+desktop/build.sh
+# → desktop/FreeSolitaire.exe ができる
+```
+
+ゲーム本体（`index.html` など）を更新したら、もう一度ビルドすると exe にも反映されます。
+
 ## 公開（GitHub Pages）
 
 リポジトリの Settings → Pages で「Deploy from a branch」→ `main` / `(root)` を選ぶと公開されます。
@@ -37,4 +57,5 @@ python3 -m http.server 8000
 - `index.html` / `app.js` / `engine.js` / `solver.js` … クロンダイク（ソルバーは深さ優先探索＋局面の重複排除）
 - `freecell.html` / `freecell.js` / `fc-solver.js` … フリーセル（ソルバーは最良優先探索）
 - ソルバーは Web Worker としても、画面側でも動作します
+- `desktop/` … Windows 用アプリ（Go 製。ゲームを中に埋め込み、127.0.0.1 で配信して Edge のアプリウィンドウで開く）
 - `cards/` … カード画像（Adrian Kennard 氏のデザイン、CC0／パブリックドメイン。詳細は `cards/LICENSE.md`）
